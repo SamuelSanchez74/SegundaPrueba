@@ -105,3 +105,11 @@ echo "========================================="
 echo " ¡Aprovisionamiento completado!"
 echo " WordPress disponible en: http://localhost:8081"
 echo "========================================="
+# ----- 9. Activar el tema automáticamente -----
+echo "[INFO] Activando tema WebFusion..."
+
+# Esperamos unos segundos a que WordPress termine de arrancar
+sleep 10 
+
+# Usamos Docker para ejecutar el comando de activación dentro del contenedor
+docker exec -u www-data webfusion_wp wp theme activate webfusion --allow-root || echo "[WARN] WP-CLI no disponible o WordPress aún cargando. Es posible que debas activarlo manualmente la primera vez."
